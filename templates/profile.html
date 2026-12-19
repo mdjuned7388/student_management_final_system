@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #1e40af
+            );
+
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 850px;
+            margin: 40px auto;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.10);
+        }
+
+        /* PROFILE PHOTO */
+
+        .photo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 5px solid #dbeafe;
+
+            box-shadow:
+                0 5px 15px
+                rgba(0, 0, 0, 0.15);
+        }
+
+        .default-photo {
+            width: 150px;
+            height: 150px;
+
+            margin: auto;
+
+            border-radius: 50%;
+
+            background: #dbeafe;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 70px;
+
+            border: 5px solid #bfdbfe;
+        }
+
+        .upload-form {
+            margin-top: 18px;
+        }
+
+        .file-input {
+            display: block;
+
+            width: 100%;
+
+            max-width: 350px;
+
+            margin: 0 auto 12px;
+
+            padding: 10px;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 8px;
+
+            background: #f8fafc;
+        }
+
+        .upload-btn {
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            padding: 11px 22px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .upload-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* STUDENT INFO */
+
+        .student-name {
+            text-align: center;
+
+            color: #1e293b;
+
+            font-size: 28px;
+
+            margin-bottom: 7px;
+        }
+
+        .student-id {
+            text-align: center;
+
+            color: #64748b;
+
+            margin-bottom: 30px;
+        }
+
+        .details {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 18px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 10px;
+
+            padding: 18px;
+        }
+
+        .label {
+            color: #64748b;
+
+            font-size: 13px;
+
+            margin-bottom: 7px;
+        }
+
+        .value {
+            color: #1e293b;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            word-break: break-word;
+        }
+
+        /* BUTTON */
+
+        .back-btn {
+            display: block;
+
+            width: fit-content;
+
+            margin: 30px auto 0;
+
+            padding: 12px 25px;
+
+            background: #1e293b;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #0f172a;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .profile-card {
+                padding: 25px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .student-name {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            🎓 Student Profile
+        </h1>
+
+        <p>
+            Student Management System
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+
+        <div class="profile-card">
+
+
+            <!-- PHOTO -->
+
+            <div class="photo-section">
+
+
+                {% if photo %}
+
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + photo) }}"
+                        class="profile-photo"
+                        alt="Student Photo"
+                    >
+
+                {% else %}
+
+                    <div class="default-photo">
+                        👨‍🎓
+                    </div>
+
+                {% endif %}
+
+
+                <!-- UPLOAD FORM -->
+
+                <form
+                    action="/upload_photo/{{ student.id }}"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    class="upload-form"
+                >
+
+                    <input
+                        type="file"
+                        name="photo"
+                        class="file-input"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        required
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="upload-btn"
+                    >
+                        📸 Upload Photo
+                    </button>
+
+                </form>
+
+
+            </div>
+
+
+            <!-- NAME -->
+
+            <h2 class="student-name">
+
+                {{ student.name }}
+
+            </h2>
+
+
+            <p class="student-id">
+
+                Student ID: #{{ student.id }}
+
+            </p>
+
+
+            <!-- DETAILS -->
+
+            <div class="details">
+
+
+                <div class="detail-box">
+
+                    <div class="label">
+                        📧 Email
+                    </div>
+
+                    <div class="value">
+                        {{ student.email }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <div class="label">
+                        📱 Phone
+                    </div>
+
+                    <div class="value">
+
+                        {{ student.phone or "Not Available" }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <div class="label">
+                        📚 Course
+                    </div>
+
+                    <div class="value">
+
+                        {{ student.course or "Not Available" }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <div class="label">
+                        🎂 Age
+                    </div>
+
+                    <div class="value">
+
+                        {{ student.age or "Not Available" }}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- BACK BUTTON -->
+
+            <a
+                href="/"
+                class="back-btn"
+            >
+                ← Back to Dashboard
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>
